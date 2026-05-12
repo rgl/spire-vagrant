@@ -3,7 +3,7 @@ set -euxo pipefail
 
 # see https://github.com/moby/moby/releases
 # renovate: datasource=github-releases depName=moby/moby
-docker_version='26.0.0'
+docker_version='29.4.3'
 
 # prevent apt-get et al from asking questions.
 # NB even with this, you'll still get some warnings that you can ignore:
@@ -63,6 +63,6 @@ ip link
 bridge link
 #docker run --rm hello-world
 #docker run --rm alpine ping -c1 8.8.8.8
-#docker run --rm debian:10 ping -c1 8.8.8.8
-#docker run --rm debian:10-slim cat /etc/os-release
-#docker run --rm ubuntu:22.04 cat /etc/os-release
+#docker run --rm debian:13 ping -c1 8.8.8.8
+#docker run --rm debian:13-slim cat /etc/os-release
+#docker run --rm ubuntu:24.04 cat /etc/os-release
