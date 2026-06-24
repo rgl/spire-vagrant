@@ -6,7 +6,7 @@ set -euxo pipefail
 # see https://go.dev/doc/install
 # see https://github.com/golang/go/tags
 # renovate: datasource=github-tags depName=golang/go extractVersion=go(?<version>.+)
-artifact_version='1.26.3'
+artifact_version='1.26.4'
 artifact_url=https://go.dev/dl/go$artifact_version.linux-amd64.tar.gz
 artifact_path="/tmp/$(basename $artifact_url)"
 wget -qO $artifact_path $artifact_url

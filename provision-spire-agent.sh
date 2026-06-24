@@ -1,7 +1,7 @@
 #!/bin/bash
 source /vagrant/lib.sh
 
-spire_version="${1:-1.14.6}"; shift || true
+spire_version="${1:-1.15.1}"; shift || true
 
 # change to the home directory.
 cd ~

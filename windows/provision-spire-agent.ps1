@@ -1,5 +1,5 @@
 param(
-    $spireVersion='1.14.6'
+    $spireVersion='1.15.1'
 )
 
 $serviceName = "spire-agent"
