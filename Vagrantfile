@@ -4,7 +4,7 @@ ENV['VAGRANT_NO_PARALLEL'] = 'yes'
 
 # see https://github.com/spiffe/spire/releases
 # renovate: datasource=github-releases depName=spiffe/spire
-CONFIG_SPIRE_VERSION = '1.15.1'
+CONFIG_SPIRE_VERSION = '1.17.0'
 CONFIG_DNS_DOMAIN = 'spire.test'
 CONFIG_SERVER_IP = '10.10.0.2'
 CONFIG_UBUNTU_AGENT_COUNT = 1   # max 5.
@@ -38,13 +38,13 @@ CONFIG_EXTRA_HOSTS = <<-EXTRA_HOSTS
 EXTRA_HOSTS
 
 Vagrant.configure('2') do |config|
-  config.vm.box = 'ubuntu-24.04-uefi-amd64'
+  config.vm.box = 'ubuntu-26.04-uefi-amd64'
 
   config.vm.provider :libvirt do |lv, config|
     lv.cpus = 4
     lv.cpu_mode = 'host-passthrough'
     #lv.nested = true
-    lv.memory = 1*1024
+    lv.memory = 2*1024
     lv.keymap = 'pt'
     config.vm.synced_folder '.', '/vagrant', type: 'nfs', nfs_version: '4.2', nfs_udp: false
   end
@@ -80,7 +80,7 @@ Vagrant.configure('2') do |config|
 
   CONFIG_WINDOWS_AGENTS.each do |agent|
     config.vm.define agent.name do |config|
-      config.vm.box = 'windows-2022-uefi-amd64'
+      config.vm.box = 'windows-2025-uefi-amd64'
       config.vm.hostname = agent.hostname
       config.vm.provider :libvirt do |lv, config|
         lv.memory = 3*1024

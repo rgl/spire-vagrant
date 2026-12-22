@@ -1,3 +1,4 @@
 .vagrant/
 share/
 tmp/
+*.log

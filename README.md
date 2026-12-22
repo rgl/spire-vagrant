@@ -2,9 +2,9 @@
 
 This is a [SPIFFE](https://spiffe.io/)/[SPIRE](https://github.com/spiffe/spire) playground.
 
-# Usage (Ubuntu 24.04)
+# Usage (Ubuntu 26.04)
 
-Install [Vagrant](https://github.com/hashicorp/vagrant), [vagrant-libvirt](https://github.com/vagrant-libvirt/vagrant-libvirt), [Ubuntu 24.04 UEFI base box](https://github.com/rgl/ubuntu-vagrant), and [Windows Server 2022 UEFI base box](https://github.com/rgl/windows-vagrant).
+Install [Vagrant](https://github.com/hashicorp/vagrant), [vagrant-libvirt](https://github.com/vagrant-libvirt/vagrant-libvirt), [Ubuntu 26.04 UEFI base box](https://github.com/rgl/ubuntu-vagrant), and [Windows Server 2025 UEFI base box](https://github.com/rgl/windows-vagrant).
 
 Create the swtpm localca:
 
@@ -15,7 +15,7 @@ sudo bash provision-host-swtpm.sh
 Start the SPIRE `server`, the `uagent` (Ubuntu), and the `wagent` (Windows) agent nodes:
 
 ```bash
-vagrant up --no-destroy-on-error --no-tty
+time vagrant up --no-destroy-on-error --no-tty 2>&1 | tee build.log
 ```
 
 Enter the `server` node and register the workloads entries:
@@ -65,13 +65,13 @@ Enter the `uagent0` node and fetch a workload SVID for the current user:
 ```bash
 vagrant ssh uagent0
 
-# fetch a SVID for the current workload (a unix process running as uid 1000).
+# fetch a X509-SVID for the current workload (a unix process running as uid 1000).
 install -d -m 700 svid
 spire-agent api fetch x509 -write svid
 openssl x509 -in svid/svid.0.pem -text -noout
 openssl x509 -in svid/bundle.0.pem -text -noout
 
-# fetch a SVID for the current workload (a unix process running as uid 0).
+# fetch a X509-SVID for the current workload (a unix process running as uid 0).
 sudo -i
 install -d -m 700 svid
 spire-agent api fetch x509 -write svid
@@ -130,10 +130,10 @@ export GITHUB_COM_TOKEN='YOUR_GITHUB_PERSONAL_TOKEN'
 * [Bridging the Great Divide: SPIFFE/SPIRE for Cross-Cluster Authentication](https://www.youtube.com/watch?v=sjKNsnEYmiU)
 * [Securing Edge Systems with TPM 2.0 and SPIRE](https://www.youtube.com/watch?v=3KmvHLHxeRU)
 * DevID Node Attestator (TPM 2.0)
-  * [Server plugin: NodeAttestor "tpm_devid"](https://github.com/spiffe/spire/blob/v1.15.1/doc/plugin_server_nodeattestor_tpm_devid.md)
-  * [Agent plugin: NodeAttestor "tpm_devid"](https://github.com/spiffe/spire/blob/v1.15.1/doc/plugin_agent_nodeattestor_tpm_devid.md)
+  * [Server plugin: NodeAttestor "tpm_devid"](https://github.com/spiffe/spire/blob/v1.17.0/doc/plugin_server_nodeattestor_tpm_devid.md)
+  * [Agent plugin: NodeAttestor "tpm_devid"](https://github.com/spiffe/spire/blob/v1.17.0/doc/plugin_agent_nodeattestor_tpm_devid.md)
   * [Hints about testing the DevID Node Attestator](https://github.com/spiffe/spire/pull/2111#issuecomment-811967536)
   * [TPM 2.0 Keys for Device Identity and Attestation](https://trustedcomputinggroup.org/wp-content/uploads/TCG_IWG_DevID_v1r2_02dec2020.pdf)
   * [devid-provisioning-tool](https://github.com/HewlettPackard/devid-provisioning-tool)
-* [Docker Workload Attestor](https://github.com/spiffe/spire/blob/v1.15.1/doc/plugin_agent_workloadattestor_docker.md)
-* [go-spiffe spiffe-http example](https://github.com/spiffe/go-spiffe/tree/v2.8.1/examples/spiffe-http)
+* [Docker Workload Attestor](https://github.com/spiffe/spire/blob/v1.17.0/doc/plugin_agent_workloadattestor_docker.md)
+* [go-spiffe spiffe-http example](https://github.com/spiffe/go-spiffe/tree/v2.11.0/examples/spiffe-http)

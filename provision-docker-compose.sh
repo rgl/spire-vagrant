@@ -3,7 +3,7 @@ set -euxo pipefail
 
 # see https://github.com/docker/compose/releases
 # renovate: datasource=github-releases depName=docker/compose
-docker_compose_version='5.1.4'
+docker_compose_version='5.8.1'
 
 # download.
 # see https://github.com/docker/compose/releases
